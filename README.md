@@ -35,12 +35,11 @@ Para comprovar a eficácia da Skill antes da publicação, ela foi aplicada na m
 
 ---
 
-## 🚀 Como Instalar no Claude
+## 🚀 Como Instalar e Explorar
 
-1. Baixe o arquivo **`web-pro.skill`** deste repositório.
-2. No Claude (`claude.ai`), acesse **Personalizar (Customize) > Habilidades (Skills)**.
-3. Clique em **Adicionar habilidade** e envie o arquivo **`web-pro.skill`**.
-4. Peça para criar, auditar ou refazer qualquer site ou aplicação web — a Skill é acionada automaticamente.
+* **Importação rápida (Recomendado):** Baixe o arquivo **`web-pro.skill`** na raiz deste repositório, vá no Claude em **Personalizar > Habilidades > Adicionar habilidade** e envie o arquivo.
+* **Inspeção do código-fonte:** Navegue pela pasta **`web-pro/`** neste repositório para ler o `SKILL.md`, revisar os guias em `references/`, inspecionar o auditor `scripts/audit.py` ou usar o projeto-base em `assets/starter/`.
+
 
 ---
 
