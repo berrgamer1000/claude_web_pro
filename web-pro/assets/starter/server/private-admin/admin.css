@@ -1,0 +1,4 @@
+body { font-family: system-ui, sans-serif; margin: 2rem; color: #18181B; background: #FAF9F6; }
+h1 { letter-spacing: -0.03em; }
+ul { list-style: none; padding: 0; display: grid; gap: .5rem; }
+li { background: #fff; border: 1px solid #E4E4E7; border-radius: 6px; padding: .75rem 1rem; }

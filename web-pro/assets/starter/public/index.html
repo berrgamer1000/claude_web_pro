@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Projetos residenciais e comerciais com foco em luz natural, materiais locais e execução previsível.">
+  <title>Estúdio Vértice — Arquitetura e Interiores</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#inicio" class="brand">Estúdio Vértice</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="nav-toggle__label">Menu</span>
+      </button>
+
+      <nav id="menu-principal" class="nav" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a href="#processo">Como trabalhamos</a></li>
+          <li><a href="#contato" class="nav__cta">Agendar conversa</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section id="inicio" class="hero">
+      <div class="container grid-12">
+        <div class="hero__content">
+          <span class="tag" data-reveal>Arquitetura residencial e comercial</span>
+          <h1 data-reveal>Espaços pensados para durar, sem excessos.</h1>
+          <p class="lead" data-reveal>Projetamos casas e escritórios com foco em luz natural, materiais locais e execução previsível do início ao fim da obra.</p>
+          <a href="#contato" class="btn" data-reveal>Solicitar orçamento</a>
+        </div>
+        <div class="hero__art" data-reveal aria-hidden="true">
+          <svg class="trace" viewBox="0 0 320 260" focusable="false">
+            <path pathLength="1" d="M20 220 H300"/>
+            <path pathLength="1" d="M60 220 V110 H200 V220"/>
+            <path pathLength="1" d="M44 110 L130 50 L216 110"/>
+            <path pathLength="1" d="M200 220 V90 H280 V220"/>
+            <path pathLength="1" d="M84 140 H118 V176 H84 Z"/>
+            <path pathLength="1" class="realce" d="M140 220 V166 H176 V220"/>
+            <path pathLength="1" d="M20 244 H300 M20 238 V250 M300 238 V250"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="processo" class="section section--alt">
+      <div class="container">
+        <h2 class="section-title" data-reveal>Como trabalhamos</h2>
+        <svg class="trace rule" viewBox="0 0 112 12" aria-hidden="true" focusable="false" data-reveal>
+          <path pathLength="1" d="M1 6 H104"/>
+          <circle pathLength="1" cx="107" cy="6" r="3.5"/>
+        </svg>
+        <div class="cards-grid">
+          <article class="card" data-reveal>
+            <svg class="trace icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle pathLength="1" cx="12" cy="9" r="3.5"/>
+              <path pathLength="1" d="M12 2.5 V3.5 M5.5 9 H4.5 M19.5 9 H18.5"/>
+              <path pathLength="1" d="M3 20 H21"/>
+            </svg>
+            <h3>Estudo de viabilidade</h3>
+            <p>Analisamos terreno, insolação e orçamento real antes de desenhar a primeira linha do projeto.</p>
+          </article>
+          <article class="card" data-reveal>
+            <svg class="trace icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect pathLength="1" x="4" y="4" width="16" height="16"/>
+              <path pathLength="1" d="M4 12 H20"/>
+              <path pathLength="1" d="M12 4 V20"/>
+            </svg>
+            <h3>Projeto executivo</h3>
+            <p>Detalhamento técnico completo para evitar aditivos inesperados e retrabalho no canteiro.</p>
+          </article>
+          <article class="card" data-reveal>
+            <svg class="trace icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path pathLength="1" d="M3 20 H21"/>
+              <path pathLength="1" d="M6 20 V10 L12 5 L18 10 V20"/>
+              <path pathLength="1" d="M10 20 V14 H14 V20"/>
+            </svg>
+            <h3>Acompanhamento de obra</h3>
+            <p>Visitas periódicas e relatório a cada etapa, para que o executado seja o projetado.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="section section--dark section--last">
+      <div class="container contact">
+        <div class="contact__intro" data-reveal>
+          <h2 class="section-title">Fale sobre seu projeto</h2>
+          <p class="muted">Preencha os dados ao lado. Respondemos em até um dia útil com uma proposta de reunião.</p>
+        </div>
+
+        <form id="contactForm" class="form" action="/api/contato" method="post" novalidate data-reveal>
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Não preencha este campo</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" maxlength="50">
+          </div>
+
+          <div class="field">
+            <label for="nome">Nome completo</label>
+            <div class="control">
+              <input type="text" id="nome" name="nome" maxlength="80" required autocomplete="name">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">E-mail</label>
+            <div class="control">
+              <input type="email" id="email" name="email" maxlength="120" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="mensagem">Resumo do projeto</label>
+            <div class="control">
+              <textarea id="mensagem" name="mensagem" rows="5" maxlength="600" required></textarea>
+            </div>
+          </div>
+
+          <div class="field field--check">
+            <input type="checkbox" id="consentimento" name="consentimento" value="sim" required>
+            <label for="consentimento">Li e concordo com a <a href="privacidade.html">Política de Privacidade</a> e os <a href="termos.html">Termos de Uso</a>. Autorizo o uso do meu nome, e-mail e mensagem para responder a este contato.</label>
+          </div>
+
+          <p class="form-note">Seus dados são usados apenas para responder ao seu contato e ficam guardados por até 12 meses. Para pedir exclusão, escreva para o e-mail indicado na <a href="privacidade.html#direitos">Política de Privacidade</a>.</p>
+
+          <div id="formFeedback" class="feedback" role="status" aria-live="polite"></div>
+
+          <button type="submit" class="btn">Enviar mensagem</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© Estúdio Vértice Arquitetura. Todos os direitos reservados.</p>
+      <nav class="footer-links" aria-label="Documentos legais">
+        <a href="privacidade.html">Política de Privacidade</a>
+        <a href="termos.html">Termos de Uso</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

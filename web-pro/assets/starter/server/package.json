@@ -1,0 +1,15 @@
+{
+  "name": "estudio-vertice-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Servidor estático com cabeçalhos de segurança e endpoint de contato (starter web-pro)",
+  "scripts": { "start": "NODE_ENV=production node server.js",
+    "test": "node --test lib/seguranca.test.mjs lib/campos.test.mjs lib/senha.test.mjs lib/totp.test.mjs lib/tokens.test.mjs lib/doisfatores.test.mjs bloqueio.test.mjs admin.test.mjs" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "express": "4.21.2",
+    "express-rate-limit": "7.5.0",
+    "helmet": "8.0.0"
+  }
+}

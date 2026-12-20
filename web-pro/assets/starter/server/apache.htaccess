@@ -1,0 +1,37 @@
+# ==========================================================
+# Apache (2.4+): salve como .htaccess dentro de public/ (ou use no VirtualHost).
+# DocumentRoot deve apontar SOMENTE para public/. Requer mod_rewrite e mod_headers.
+# POLÍTICA: ALLOWLIST (deny by default). Só "/" e arquivos .html .css .js .woff2 .woff .png .jpg .jpeg .webp .svg .ico
+# são servidos. Todo o resto (.map .bak .sql .json .md .txt .php .sh, /.env, /.git...) responde 404.
+# ==========================================================
+Options -Indexes
+ServerSignature Off
+
+# --- A10/A06: teto de corpo (1 MB) ---
+LimitRequestBody 1048576
+
+RewriteEngine On
+
+# 1) Requisição bruta com byte nulo, ponto codificado (%2e, %252e), barra invertida ou % duplo codificado: 404 imediato
+RewriteCond %{THE_REQUEST} "^\S+\s+[^?\s]*(%00|%2e|%5c|%25)" [NC]
+RewriteRule ^ - [R=404,L]
+
+# 2) Qualquer caminho com segmento iniciado por ponto (/.env, /.git/config, /css/.env): 404.
+#    (Para o desafio ACME HTTP-01, abra uma exceção ANTES desta regra ou use DNS-01.)
+RewriteRule (^|/)\. - [R=404,L]
+
+# 3) Allowlist: "/" , /api/ (proxy para o Node) e ativos públicos. O resto vira 404.
+RewriteCond %{REQUEST_URI} !^/$
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteCond %{REQUEST_URI} !\.(html|css|js|woff2?|png|jpe?g|webp|svg|ico)$ [NC]
+RewriteRule ^ - [R=404,L]
+
+# --- A02: cabeçalhos de segurança ---
+<IfModule mod_headers.c>
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+</IfModule>
